@@ -16,28 +16,47 @@ function Greetings({ name }) {
 }
 
 function App() {
-  let name = "John";
-  // let showGreeting = false;
-  const [showGreeting, setShowGreeting] = useState(false);
+  // let name = "John";
+  // // let showGreeting = false;
+  // const [showGreeting, setShowGreeting] = useState(false);
 
-  function toggleGreeting() {
-    // if (showGreeting) {
-    //   showGreeting = false;
-    // } else {
-    //   showGreeting = true;
-    // }
-    // showGreeting = !showGreeting;
-    setShowGreeting(!showGreeting);
+  // function toggleGreeting() {
+  //   // if (showGreeting) {
+  //   //   showGreeting = false;
+  //   // } else {
+  //   //   showGreeting = true;
+  //   // }
+  //   // showGreeting = !showGreeting;
+  //   setShowGreeting(!showGreeting);
+  // }
+
+
+  // return (
+  //   <div>
+  //     {/* <button onClick={toggleGreeting}> {showGreeting ? "Hide" : "Show"} Greeting</button> */}
+  //     <button onClick={() => setShowGreeting(!showGreeting)}> {showGreeting ? "Hide" : "Show"} Greeting</button>
+  //     {showGreeting && <Greetings name={name} />}
+
+  //   </div>
+  // )
+  const [name, setName] = useState("");
+
+  function handleNameChange(event) {
+    setName(event.target.value);
   }
 
 
   return (
     <div>
-      <button onClick={toggleGreeting}> {showGreeting ? "Hide" : "Show"} Greeting</button>
-      {showGreeting && <Greetings name={name} />}
+      {/* <input type="text" placeholder='Jhon Doe' onChange={handleNameChange} /> */}
+      <input className='input' type="text" placeholder='Jhon Doe' value={name} onChange={(e) => setName(e.target.value)} />
 
+      <Greetings name={name} />
     </div>
   )
+
+
+
 }
 
 export default App
